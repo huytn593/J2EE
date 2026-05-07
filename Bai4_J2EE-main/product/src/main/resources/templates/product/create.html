@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" layout:decorate="~{_layout}" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <title>Create Product</title>
+</head>
+<body>
+    <div layout:fragment="content" class="container body-content">
+        <h2>Create Product</h2>
+        <form th:action="@{/products/create}" th:object="${product}" method="post" class="form mt-4" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label for="name" class="form-label">Name</label>
+                <input class="form-control" type="text" th:field="*{name}" placeholder="Product Name" id="name">
+                <div class="alert alert-warning mt-2" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+            </div>
+            
+            <div class="mb-3">
+                <label for="price" class="form-label">Price:</label>
+                <input class="form-control" type="number" th:field="*{price}" id="price" placeholder="Price">
+                <div class="alert alert-warning mt-2" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="image" class="form-label">Image:</label>
+                <input class="form-control" type="file" id="image" name="imageProduct" accept="image/png,image/jpeg">
+                <div class="alert alert-warning mt-2" th:if="${#fields.hasErrors('image')}" th:errors="*{image}"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="category" class="form-label">Category:</label>
+                <select th:field="*{category.id}" class="form-select" id="category">
+                    <option th:each="category: ${categories}" th:value="${category.id}" th:text="${category.name}"></option>
+                </select>
+                <div class="alert alert-warning mt-2" th:if="${#fields.hasErrors('category')}" th:errors="*{category}"></div>
+            </div>
+
+            <button type="submit" class="btn btn-success">Add Product</button>
+            <a th:href="@{/products}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</body>
+</html>
